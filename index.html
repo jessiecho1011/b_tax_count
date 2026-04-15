@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>計算網站</title>
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1><span>小幫手</span></h1>
+        </header>
+
+        <main>
+            <table class="calculator-table">
+                <thead>
+                    <tr>
+                        <th style="width: 40%; text-align: left;">商品名稱</th>
+                        <th style="width: 15%; text-align: left;">數量</th>
+                        <th style="width: 20%;">單價 (TWD)</th>
+                        <th style="width: 20%;">小計</th>
+                        <th style="width: 5%;"></th>
+                    </tr>
+                </thead>
+                <tbody id="item-list">
+                    <!-- 商品行由 JS 動態生成 -->
+                </tbody>
+            </table>
+
+            <div class="controls">
+                <button id="add-item" class="btn-add">
+                    <span>+</span> 新增商品
+                </button>
+
+                <div class="extra-settings">
+                    <div class="setting-group">
+                        <label>運費 (Shipping)</label>
+                        <input type="number" id="shipping-cost" value="0" min="0" placeholder="0">
+                    </div>
+                    <div class="setting-group">
+                        <label>稅務模式</label>
+                        <div class="tax-segments">
+                            <input type="radio" name="tax-option" id="tax-excl" value="excl" checked
+                                onchange="calculate()">
+                            <label for="tax-excl">未稅</label>
+
+                            <input type="radio" name="tax-option" id="tax-incl" value="incl" onchange="calculate()">
+                            <label for="tax-incl">含稅</label>
+
+                            <div class="segment-slider"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="totals-section">
+                <div class="total-line">
+                    <span>商品合計:</span>
+                    <span id="subtotal-display">0</span>
+                </div>
+                <div class="total-line">
+                    <span>運費:</span>
+                    <span id="shipping-display">0</span>
+                </div>
+                <div class="total-line">
+                    <span id="tax-amount-label">稅金 (5%):</span>
+                    <span id="tax-display">0</span>
+                </div>
+                <div class="total-line grand-total">
+                    <span>總計 (Total):</span>
+                    <span id="grand-total-display">0</span>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="price.js?v=2"></script>
+    <script src="app.js?v=2"></script>
+</body>
+
+</html>

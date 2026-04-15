@@ -1,0 +1,433 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+
+:root {
+    --bg-main: #f8fafc;
+    --surface: #ffffff;
+    --primary: #198d68;
+    --primary-dark: #059669;
+    --primary-light: #ecfdf5;
+    --accent: #3b82f6;
+    --text-main: #0f172a;
+    /* 更深的字體，提升可讀性 */
+    --text-muted: #475569;
+    /* 稍微加深，解決看不清楚的問題 */
+    --border: #e2e8f0;
+    --danger: #ef4444;
+    --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    /* 優化手機點擊體驗 */
+}
+
+body {
+    background: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 40px 15px;
+    background-image:
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.05) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.05) 0px, transparent 50%);
+}
+
+.app-container {
+    width: 100%;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+header {
+    margin-bottom: 40px;
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 25px;
+    text-align: center;
+}
+
+header h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    /* 響應式字體大小 */
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -1px;
+}
+
+header h1 span {
+    color: var(--primary);
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 400;
+    margin-top: 8px;
+}
+
+/* Table Design */
+.calculator-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    margin-bottom: 20px;
+}
+
+.calculator-table th {
+    text-align: right;
+    padding: 10px 20px;
+    color: var(--text-main);
+    /* 標題改深色 */
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.item-row {
+    background: var(--surface);
+    transition: all 0.25s ease;
+}
+
+.item-row td {
+    padding: 15px 20px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+/* 將單價與小計欄位靠右對齊 */
+.item-row td:nth-child(3),
+.item-row td:nth-child(4) {
+    text-align: right;
+}
+
+.item-row td:first-child {
+    border-left: 1px solid var(--border);
+}
+
+.item-row td:last-child {
+    border-right: 1px solid var(--border);
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+input {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-main);
+    padding: 8px 12px;
+    font-size: 1rem;
+    width: 100%;
+    transition: all 0.2s;
+}
+
+input:focus {
+    background: white;
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+/* 確保單價輸入框文字靠右 */
+.item-row td:nth-child(3) input {
+    text-align: right;
+}
+
+input[disabled] {
+    background: transparent;
+    border-color: transparent;
+    font-weight: 700;
+    color: var(--text-main);
+    padding: 0;
+    border-radius: 0;
+}
+
+.item-subtotal {
+    font-weight: 800;
+    color: var(--primary);
+    text-align: right;
+    font-size: 1.1rem;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-add {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-add:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.4);
+}
+
+.extra-settings {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.setting-group {
+    min-width: 140px;
+}
+
+.setting-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-main);
+    /* 改為深色，提升清晰度 */
+    margin-bottom: 10px;
+}
+
+/* Segmented Control Styles */
+.tax-segments {
+    display: flex;
+    position: relative;
+    background: #f1f5f9;
+    border-radius: 12px;
+    padding: 4px;
+    width: 200px;
+    border: 1px solid var(--border);
+    user-select: none;
+}
+
+.tax-segments input {
+    display: none;
+}
+
+.tax-segments label {
+    flex: 1;
+    text-align: center;
+    padding: 8px 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    transition: color 0.3s;
+    margin-bottom: 0;
+    /* Override generic label margin */
+}
+
+.tax-segments input:checked+label {
+    color: var(--surface);
+}
+
+.segment-slider {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    height: calc(100% - 8px);
+    background: var(--primary);
+    border-radius: 9px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#tax-incl:checked~.segment-slider {
+    transform: translateX(100%);
+}
+
+/* Totals Section */
+.totals-section {
+    margin-top: 40px;
+    padding: 30px;
+    background: #f1f5f9;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+.total-line {
+    display: flex;
+    justify-content: space-between;
+    width: 280px;
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.total-line strong {
+    color: var(--text-main);
+}
+
+.total-line.grand-total {
+    margin-top: 15px;
+    padding-top: 20px;
+    border-top: 2px solid #e2e8f0;
+    width: 100%;
+    justify-content: flex-end;
+    gap: 30px;
+}
+
+.total-line.grand-total span:first-child {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    align-self: center;
+}
+
+.total-line.grand-total span:last-child {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--primary);
+}
+
+.btn-remove {
+    background: #fee2e2;
+    color: var(--danger);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-weight: bold;
+}
+
+.btn-remove:hover {
+    background: var(--danger);
+    color: white;
+}
+
+/* RWD - 響應式優化 (Mobile) */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .app-container {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    /* 表格轉卡片佈局 */
+    .calculator-table thead {
+        display: none;
+    }
+
+    /* 隱藏表頭 */
+
+    .item-row {
+        display: block;
+        margin-bottom: 20px;
+        border: 2px solid var(--border);
+        border-radius: 16px;
+        padding: 10px;
+    }
+
+    .item-row td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: none !important;
+        padding: 8px 10px !important;
+        text-align: right;
+    }
+
+    .item-row td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+
+    .item-row td input {
+        width: 60%;
+        text-align: right;
+    }
+
+    .item-row td[data-label="商品名稱"] {
+        display: block;
+        text-align: left;
+        border-bottom: 1px solid var(--border) !important;
+        margin-bottom: 10px;
+    }
+
+    .item-row td[data-label="商品名稱"]::before {
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .item-row td[data-label="商品名稱"] input {
+        width: 100%;
+        text-align: left;
+    }
+
+    .item-row td[data-label="單價"] input {
+        text-align: right;
+
+    }
+
+    .action-cell {
+        justify-content: flex-end !important;
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .extra-settings {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .total-line {
+        width: 100%;
+    }
+
+    .total-line.grand-total {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 5px;
+    }
+
+    .total-line.grand-total span:last-child {
+        font-size: 2.5rem;
+    }
+}
