@@ -15,6 +15,12 @@
         </header>
 
         <main>
+            <div class="tabs-container">
+                <button class="tab-btn active" data-category="normal">一般商品</button>
+                <button class="tab-btn" data-category="big">500克</button>
+                <button class="tab-btn" data-category="fish">魚/蛙類</button>
+            </div>
+
             <table class="calculator-table">
                 <thead>
                     <tr>
@@ -57,8 +63,13 @@
             </div>
 
             <section class="totals-section">
+                <!-- 已選商品摘要列表 -->
+                <table id="item-summary" class="summary-table">
+                    <!-- 由 JS 動態生成 -->
+                </table>
+
                 <div class="total-line">
-                    <span>商品合計:</span>
+                    <span>商品合計 (未稅):</span>
                     <span id="subtotal-display">0</span>
                 </div>
                 <div class="total-line">
