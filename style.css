@@ -385,6 +385,42 @@ input[disabled] {
     white-space: nowrap;
 }
 
+.shipping-row {
+    background-color: rgba(59, 130, 246, 0.08);
+    /* 柔和的藍色背景，與 --accent 呼應 */
+}
+
+.shipping-row td {
+    padding: 12px 10px;
+    font-size: 0.95rem;
+    color: var(--accent);
+    vertical-align: middle;
+}
+
+.shipping-row td:first-child {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.shipping-row td:last-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.shipping-cost {
+    font-weight: 600;
+    line-height: 1.4;
+    word-break: break-all;
+    /* 確保長名稱會換行 */
+}
+
+.shipping-cost-amount {
+    text-align: right;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
 .total-line {
     display: flex;
     justify-content: space-between;

@@ -5,7 +5,8 @@ const taxToggle = document.getElementById('tax-toggle');
 const taxLabel = document.getElementById('tax-label');
 
 const subtotalDisplay = document.getElementById('subtotal-display');
-const shippingDisplay = document.getElementById('shipping-display');
+const shippingSubtotalDisplay = document.getElementById('shipping-subtotal-display');
+const shippingSubtotalRow = document.getElementById('shipping-subtotal-row');
 const taxDisplay = document.getElementById('tax-display');
 const grandTotalDisplay = document.getElementById('grand-total-display');
 
@@ -49,7 +50,7 @@ function setupTabs() {
             tabBtns.forEach(b => b.classList.remove('active'));
             // Add active class to clicked
             btn.classList.add('active');
-            
+
             currentCategory = btn.dataset.category;
             renderItems();
         });
@@ -58,7 +59,7 @@ function setupTabs() {
 
 function renderItems() {
     itemList.innerHTML = '';
-    
+
     // 只顯示目前分類的商品，或者使用者新增的商品 (類別為 custom)
     items.forEach((item, index) => {
         if (item.category !== currentCategory && item.category !== 'custom') return;
@@ -102,7 +103,7 @@ window.updateItem = (index, field, value) => {
     }
 
     calculate();
-    
+
     // 更新該行的小計（不完整重新 render 避免失去焦點）
     refreshSubtotals();
 };
@@ -112,7 +113,7 @@ function refreshSubtotals() {
     let displayIdx = 0;
     items.forEach((item, index) => {
         if (item.category !== currentCategory && item.category !== 'custom') return;
-        
+
         const row = rows[displayIdx];
         if (row) {
             const subtotalCell = row.querySelector('.item-subtotal');
@@ -162,10 +163,17 @@ function calculate() {
                 ${selectedItems.map(item => `
                     <tr class="summary-row">
                         <td class="sum-name">${item.name}</td>
-                        <td class="sum-math">${item.qty} x TWD ${item.price.toLocaleString()}</td>
+                        <td class="sum-math">TWD ${item.price.toLocaleString()} X ${item.qty}</td>
                         <td class="sum-total">TWD ${(item.qty * item.price).toLocaleString()}</td>
                     </tr>
                 `).join('')}
+                ${shipping > 0 ? `
+                    <tr class="shipping-row"> 
+                        <td class="shipping-cost">運費</td> 
+                        <td class=""></td> 
+                        <td class="shipping-cost-amount">TWD ${shipping.toLocaleString()}</td>
+                    </tr>
+                ` : ''}
             </tbody>
         `;
     } else {
@@ -185,11 +193,11 @@ function calculate() {
         // 含稅模式：輸入的金額即為包含稅金的總額
         grandTotal = itemsSubtotal + shipping;
         tax = Math.round(grandTotal / 1.05 * 0.05);
-        
+
         // 分拆並確保 ItemsExcl + ShippingExcl + Tax = GrandTotal
         shippingExcl = Math.round(shipping / 1.05);
         itemsExcl = grandTotal - tax - shippingExcl;
-        
+
         if (taxLabel) taxLabel.innerText = "稅金 (內含 5%):";
     } else {
         // 未稅模式：在輸入的金額之上外加 5% 稅金
@@ -197,12 +205,19 @@ function calculate() {
         shippingExcl = shipping;
         tax = Math.round((itemsExcl + shippingExcl) * 0.05);
         grandTotal = itemsExcl + shippingExcl + tax;
-        
+
         if (taxLabel) taxLabel.innerText = "稅金 (5%):";
     }
 
     subtotalDisplay.innerText = `TWD ${itemsExcl.toLocaleString()}`;
-    shippingDisplay.innerText = `TWD ${shippingExcl.toLocaleString()}`;
+    shippingSubtotalDisplay.innerText = `TWD ${(itemsExcl + shippingExcl).toLocaleString()}`;
+    if (shippingSubtotalRow) {
+        if (shipping > 0) {
+            shippingSubtotalRow.style.display = 'flex';
+        } else {
+            shippingSubtotalRow.style.display = 'none';
+        }
+    }
     taxDisplay.innerText = `TWD ${tax.toLocaleString()}`;
     grandTotalDisplay.innerText = `TWD ${grandTotal.toLocaleString()}`;
 }
